@@ -38,7 +38,7 @@ pipeline {
                     docker run -d \
                       --name $CONTAINER_NAME \
                       -p 3000:3000 \
-                      --env-file /home/ubuntu/devops-crud-api/.env \
+                      --env-file /var/lib/jenkins/.crud-api.env \
                       $IMAGE_NAME
                 '''
             }
@@ -64,7 +64,10 @@ pipeline {
         }
 
         always {
-            sh 'docker ps -a'
+            sh '''
+                echo "===== Running Containers ====="
+                docker ps -a
+            '''
         }
     }
 }
