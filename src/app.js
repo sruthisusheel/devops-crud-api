@@ -14,7 +14,7 @@ app.get("/health", async (req, res) => {
 
     res.status(200).json({
       status: "UP",
-      application: "Running",
+      application: "Running - CRUD Auto Deploy Test",
       database: "Connected",
     });
   } catch (error) {
